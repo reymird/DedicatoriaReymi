@@ -1,51 +1,821 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#211416">
-<title>Un pequeño secreto para ti</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2b1e16">
+<title>Correo Especial · Para ti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#3d2926;--paper:#f4e8cf;--paper2:#e8d5b3;--wine:#6f2838;--gold:#c6a56a;--night:#211416}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Georgia,'Times New Roman',serif;color:#f8ebd5;background:radial-gradient(ellipse at 50% 15%,#58313a 0,#2b1b20 48%,#171114 100%);overflow-x:hidden}
-body{min-height:100svh;display:grid;place-items:center;padding:22px 14px}.grain{position:fixed;inset:0;pointer-events:none;opacity:.11;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.35'/%3E%3C/svg%3E")}
-.wrap{width:min(100%,520px);text-align:center;position:relative;z-index:1}.eyebrow{font:11px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#d6bb8b}.heading{font-size:clamp(28px,7vw,42px);font-weight:normal;margin:12px 0 8px}.sub{color:#d9c5ad;font-size:15px;line-height:1.6;margin:0 auto 25px;max-width:340px}.stage{min-height:360px;display:grid;place-items:center;position:relative}.hint{font:12px Arial,sans-serif;letter-spacing:.1em;color:#d8c4a5;margin-top:16px;min-height:18px}.btn{border:1px solid #c6a56a;background:linear-gradient(135deg,#7d3543,#4c202b);color:#fff2dc;border-radius:999px;padding:13px 23px;font:12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;box-shadow:0 8px 25px #0005;transition:.2s}.btn:active{transform:scale(.97)}.btn:focus-visible{outline:2px solid #f5d99b;outline-offset:4px}
-/* gift */
-.gift{width:210px;height:185px;position:relative;cursor:pointer;filter:drop-shadow(0 22px 20px #0008);transition:transform .5s}.gift:hover{transform:translateY(-5px)}.gift-base{position:absolute;bottom:0;left:10px;width:190px;height:125px;background:linear-gradient(100deg,#57202d,#8b3d4c 48%,#57202d);border:1px solid #b98765;border-radius:4px 4px 9px 9px}.gift-lid{position:absolute;top:42px;left:0;width:210px;height:42px;background:linear-gradient(100deg,#6d2939,#a14e5b 50%,#642536);border:1px solid #c49b72;border-radius:4px;z-index:3;transform-origin:12% 90%;transition:transform 1s cubic-bezier(.2,.8,.2,1)}.ribbon-v{position:absolute;left:88px;top:42px;width:34px;height:143px;background:linear-gradient(90deg,#c2a16a,#f0d69c,#aa854e);z-index:2}.ribbon-h{position:absolute;left:10px;top:82px;width:190px;height:25px;background:linear-gradient(#d8bb7d,#a7824c);z-index:2}.bow{position:absolute;top:12px;left:78px;width:55px;height:40px;z-index:4}.bow:before,.bow:after{content:'';position:absolute;width:34px;height:25px;border:8px solid #d4b477;border-radius:70% 20% 70% 20%;transform:rotate(25deg)}.bow:after{left:22px;transform:scaleX(-1) rotate(25deg)}.gift.open .gift-lid{transform:translate(-24px,-95px) rotate(-22deg)}.gift.open{animation:pop .7s ease}@keyframes pop{50%{transform:scale(1.04)}}
-/* parcel */.parcel{width:220px;height:160px;position:relative;cursor:pointer;filter:drop-shadow(0 18px 18px #0007);transition:.4s}.parcel-paper{position:absolute;inset:15px 8px 0;background:linear-gradient(110deg,#b99a70,#e2cba4 48%,#ad8a61);border:1px solid #f1d9ae;clip-path:polygon(0 0,100% 0,100% 88%,50% 100%,0 88%)}.parcel-band{position:absolute;left:93px;top:15px;width:34px;height:145px;background:#773144;box-shadow:inset 4px 0 #9b5660,inset -4px 0 #4c202c}.parcel-band:after{content:'✦';position:absolute;top:56px;left:8px;color:#e6c98e;font-size:19px}.parcel-tag{position:absolute;right:2px;top:15px;background:#f2dfbd;color:#593c32;padding:8px 9px;font-size:11px;transform:rotate(8deg);box-shadow:0 3px 5px #0003}.parcel.done{animation:unwrap .8s forwards}@keyframes unwrap{to{transform:scale(.7) rotate(-8deg);opacity:0}}
-/* envelope */.envelope{width:min(300px,82vw);height:190px;position:relative;cursor:pointer;filter:drop-shadow(0 15px 15px #0007);perspective:800px}.env-back{position:absolute;inset:0;background:#d8c19a;border:1px solid #f0dcb8;border-radius:5px}.env-paper{position:absolute;left:9%;top:10%;width:82%;height:78%;background:#f6ead2;color:#5a4036;padding:20px 12px;font-size:15px;font-style:italic;box-shadow:0 1px 8px #5d433533;transition:transform .8s;z-index:1}.env-front{position:absolute;inset:0;background:#c9ad80;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:3}.env-flap{position:absolute;inset:0;background:#e5d0aa;clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .7s;z-index:4}.seal{position:absolute;z-index:5;left:calc(50% - 19px);top:calc(50% - 15px);width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a94f5b,#632131 70%);border:1px solid #d2a76a;color:#e8c98f;display:grid;place-items:center;font-size:17px;transition:opacity .3s}.envelope.open .env-flap{transform:rotateX(180deg)}.envelope.open .env-paper{transform:translateY(-95px);z-index:6}.envelope.open .seal{opacity:0}
-/* letter */.letter{width:min(340px,88vw);min-height:390px;background:linear-gradient(135deg,#f7edd8,#e9d8b8);color:var(--ink);padding:30px 25px 24px;position:relative;box-shadow:0 20px 50px #0008;text-align:left;border:1px solid #c8ad7e;transform:rotate(-1deg);animation:appear .8s both}.letter:before{content:'';position:absolute;inset:8px;border:1px solid #c9ae7d;pointer-events:none}.letter-top{text-align:center;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#8b6b50;margin-bottom:17px}.letter h2{text-align:center;font-weight:normal;font-size:24px;margin:0 0 18px;color:#653442}.letter p{font-size:15px;line-height:1.62;margin:0 0 12px}.signature{text-align:right;font-style:italic;margin-top:20px!important}.secret-area{margin-top:18px;border-top:1px dashed #ad926b;padding-top:14px;text-align:center;position:relative;z-index:2}.secret-label{font:10px Arial,sans-serif;letter-spacing:.16em;color:#876d52;text-transform:uppercase;margin-bottom:9px}.uv-wrap{position:relative;min-height:76px;border-radius:5px;background:#e7d8bb;overflow:hidden;touch-action:pan-y;cursor:crosshair;border:1px solid #d0b98e}.secret-text{position:relative;min-height:76px;display:grid;place-items:center;padding:10px;color:#6c2b88;font-size:14px;font-style:italic;line-height:1.4;opacity:0;text-shadow:0 0 8px #b96cff;transition:opacity .2s}.uv-wrap.revealed .secret-text{opacity:1}.uv-instruction{font:10px Arial,sans-serif;color:#876d52;margin-top:8px;text-align:center}.torch{display:inline-flex;align-items:center;gap:7px;margin-top:12px;background:#332039;border:1px solid #a46ac5;border-radius:99px;padding:9px 14px;color:#f3dfff;font:11px Arial,sans-serif;letter-spacing:.06em;cursor:pointer}.torch.active{background:#6c3690;box-shadow:0 0 20px #b85cff88}.uv-overlay{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .25s;background:radial-gradient(circle 88px at var(--light-x,50%) var(--light-y,85%),transparent 0 48px,rgba(18,10,22,.38) 70px,rgba(10,7,13,.88) 145px);mix-blend-mode:multiply;border-radius:inherit}.letter.uv-active .uv-overlay{opacity:1}.letter.uv-active{box-shadow:0 20px 50px #000b,0 0 28px #9d4acb55}.restart{margin-top:20px;background:transparent;border:0;color:#d9c4a7;text-decoration:underline;font:12px Arial,sans-serif;cursor:pointer}
-@keyframes appear{from{opacity:0;transform:translateY(15px) rotate(-1deg)}to{opacity:1;transform:translateY(0) rotate(-1deg)}}.fade{animation:appear .7s both}.hidden{display:none!important}.footer{font:10px Arial,sans-serif;color:#a58b7a;letter-spacing:.12em;margin-top:22px}
-@media(max-height:700px){.stage{min-height:300px}.letter{min-height:0;padding:23px 22px}.letter p{font-size:14px;line-height:1.48}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head>
-<body><div class="grain"></div><main class="wrap">
-<div class="eyebrow">Una pequeña sorpresa</div><h1 class="heading" id="title">Un secreto para ti</h1><p class="sub" id="subtitle">Hay cosas que se disfrutan más cuando se descubren poco a poco.</p>
-<section class="stage" id="stage">
-  <div id="gift" class="gift" role="button" tabindex="0" aria-label="Abrir la caja"><div class="gift-base"></div><div class="ribbon-v"></div><div class="ribbon-h"></div><div class="gift-lid"></div><div class="bow"></div></div>
-</section><div class="hint" id="hint">TOCA LA CAJA PARA COMENZAR</div><div class="footer">HECHO CON UN POQUITO DE IMAGINACIÓN ♡</div>
-</main>
-<script>
-const stage=document.getElementById('stage'),title=document.getElementById('title'),subtitle=document.getElementById('subtitle'),hint=document.getElementById('hint');let step=0,torchOn=false,audioCtx=null,musicTimer=null;
-function setIntro(t,s,h){title.textContent=t;subtitle.textContent=s;hint.textContent=h}
-function activate(el,fn){el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn()}})}
-function startMusic(){if(audioCtx)return;try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23,246.94,329.63,392,329.63,220,293.66,369.99,293.66];let i=0;function play(){if(!audioCtx)return;const now=audioCtx.currentTime;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=notes[i%notes.length];gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.045,now+.04);gain.gain.exponentialRampToValueAtTime(.0001,now+1.5);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+1.55);i++}play();musicTimer=setInterval(play,720)}catch(e){}}
-function stopMusic(){if(musicTimer)clearInterval(musicTimer);musicTimer=null;if(audioCtx){audioCtx.close();audioCtx=null}}
-function showParcel(){step=1;setIntro('Un detalle envuelto para ti','Parece que todavía hay algo más esperando dentro.','DESENVUELVE EL PAQUETE');stage.innerHTML=`<div class="parcel" id="parcel" role="button" tabindex="0" aria-label="Abrir paquete"><div class="parcel-paper"></div><div class="parcel-band"></div><div class="parcel-tag">para ti ♡</div></div>`;activate(document.getElementById('parcel'),()=>{const p=document.getElementById('parcel');p.classList.add('done');setTimeout(showEnvelope,650)})}
-function showEnvelope(){step=2;setIntro('Una carta...','Antes de leerla, tendrás que abrir el sobre.','TOCA EL SELLO PARA ABRIR');stage.innerHTML=`<div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir sobre"><div class="env-back"></div><div class="env-paper">Para alguien que inspira<br>pensamientos bonitos...</div><div class="env-front"></div><div class="env-flap"></div><div class="seal">♡</div></div>`;activate(document.getElementById('envelope'),()=>{document.getElementById('envelope').classList.add('open');hint.textContent='LA CARTA ESTÁ LISTA...';setTimeout(showLetter,1000)})}
-function showLetter(){step=3;setIntro('Pequeñas escenas de un futuro imaginario','Hay cosas que mi imaginación ha querido contarte.','DESLIZA EL DEDO SOBRE LA HOJA PARA DESCUBRIR EL SECRETO');stage.innerHTML=`<article class="letter fade"><div class="letter-top">Una nota para ti · ♡</div><h2>Pequeñas escenas...</h2><p>A veces me descubro imaginando pequeñas cosas contigo.</p><p>No necesariamente grandes aventuras ni momentos extraordinarios. A veces simplemente pienso en cómo sería compartir un día cualquiera, preparar algo juntos, discutir por quién eligió la película, reírnos de cualquier tontería o salir sin saber exactamente a dónde vamos.</p><p>Imagino celebraciones, fotografías espontáneas, conversaciones interminables y esos días en los que no todo sale bien, pero tener compañía hace que sean un poquito mejores.</p><p>Quizás son solo escenarios que mi imaginación ha creado, pero hay algo que tienen en común: apareces tú.</p><p class="signature">Con cariño, alguien que te imagina en sus días. ♡</p><div class="secret-area"><div class="secret-label">Hay algo más escrito aquí...</div><div class="uv-wrap" id="uv"><div class="secret-text">Y si algún día la vida nos permite vivir aunque sea una pequeña parte de todo eso, espero poder mirarte y decirte que alguna vez ya había imaginado este momento. ♡</div><div class="uv-light"></div></div><div class="uv-instruction">Enciende la luz y deslízala por la hoja hasta llegar al mensaje de abajo.</div><button class="torch" id="torch" type="button">☼ Encender luz ultravioleta</button></div><div class="uv-overlay" aria-hidden="true"></div></article>`;
-const letter=document.querySelector('.letter'),uv=document.getElementById('uv'),torch=document.getElementById('torch');
-function move(e){
-  const r=letter.getBoundingClientRect();
-  const x=Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100));
-  const y=Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100));
-  letter.style.setProperty('--light-x',x+'%');letter.style.setProperty('--light-y',y+'%');
-  const sr=uv.getBoundingClientRect();
-  const overSecret=e.clientX>=sr.left&&e.clientX<=sr.right&&e.clientY>=sr.top&&e.clientY<=sr.bottom;
-  uv.classList.toggle('revealed',torchOn&&overSecret);
+:root{
+  --wood-1:#3b291e;
+  --wood-2:#231710;
+  --paper:#f4ebd6;
+  --paper-edge:#dfd0b0;
+  --kraft:#c8a97e;
+  --kraft-dark:#9e7e53;
+  --ink:#2f221b;
+  --ink-soft:#5e493b;
+  --wax:#8b2626;
+  --wax-light:#b33a3a;
+  --stamp-blue:#2c4a66;
+  --uv-purple:#9d4edd;
+  --uv-glow:#d8b4fe;
 }
-letter.addEventListener('pointermove',move);letter.addEventListener('pointerdown',move);
-letter.addEventListener('pointerleave',()=>{if(!torchOn)uv.classList.remove('revealed')});
-torch.addEventListener('click',()=>{torchOn=!torchOn;letter.classList.toggle('uv-active',torchOn);torch.classList.toggle('active',torchOn);torch.textContent=torchOn?'☼ Luz ultravioleta encendida':'☼ Encender luz ultravioleta';if(!torchOn)uv.classList.remove('revealed')});
-const restart=document.createElement('button');restart.className='restart';restart.textContent='Volver a vivir la sorpresa';restart.onclick=reset;stage.appendChild(restart);hint.textContent='ILUMINA LA HOJA Y BAJA HASTA EL MENSAJE SECRETO';}
-function reset(){stopMusic();step=0;torchOn=false;setIntro('Un secreto para ti','Hay cosas que se disfrutan más cuando se descubren poco a poco.','TOCA LA CAJA PARA COMENZAR');stage.innerHTML=`<div id="gift" class="gift" role="button" tabindex="0" aria-label="Abrir la caja"><div class="gift-base"></div><div class="ribbon-v"></div><div class="ribbon-h"></div><div class="gift-lid"></div><div class="bow"></div></div>`;wireGift()}
-function wireGift(){const g=document.getElementById('gift');activate(g,()=>{startMusic();g.classList.add('open');setIntro('Para ti...','Preparé algo pequeño, pero con mucho cariño.','');setTimeout(showParcel,850)})}wireGift();
-</script></body></html>
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{
+  margin:0;
+  min-height:100%;
+  color:var(--paper);
+  font-family:'Special Elite', 'Courier New', monospace;
+  background-color:var(--wood-2);
+  background-image:
+    radial-gradient(ellipse at 50% 20%, rgba(168, 120, 74, 0.22) 0%, rgba(35, 23, 16, 0.92) 70%),
+    repeating-linear-gradient(92deg, rgba(255,255,255,0.018) 0px, rgba(255,255,255,0.018) 2px, transparent 2px, transparent 14px),
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.12) 0px, rgba(0,0,0,0.12) 1px, transparent 1px, transparent 3px);
+  overflow-x:hidden;
+}
+
+body{
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:20px 14px 36px;
+  position:relative;
+}
+
+/* Textura sutil de grano cinematográfico */
+.grain{
+  position:fixed;inset:0;pointer-events:none;opacity:.08;z-index:50;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Oscurecimiento global cuando se enciende la luz UV */
+.room-dim{
+  position:fixed;inset:0;
+  background:rgba(12, 6, 20, 0.72);
+  opacity:0;pointer-events:none;
+  transition:opacity .45s ease;
+  z-index:2;
+}
+body.uv-mode .room-dim{opacity:1}
+
+/* Barra superior minimalista */
+.topbar{
+  position:fixed;top:14px;left:0;right:0;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0 18px;z-index:20;pointer-events:none;
+}
+.post-badge{
+  font-size:10px;letter-spacing:.2em;text-transform:uppercase;
+  color:#d9c4a3;opacity:.75;border:1px dashed rgba(217,196,163,.35);
+  padding:4px 9px;transform:rotate(-1.5deg);
+}
+.sound-btn{
+  pointer-events:auto;
+  background:rgba(43,30,22,.75);border:1px solid rgba(217,196,163,.45);
+  color:#ebd9bc;font-family:'Special Elite',monospace;font-size:11px;
+  padding:6px 11px;cursor:pointer;border-radius:2px;
+  transition:transform .15s, background .2s;
+}
+.sound-btn:hover{background:rgba(70,48,34,.9)}
+.sound-btn:active{transform:scale(.95)}
+
+.wrap{
+  width:min(100%, 500px);
+  text-align:center;
+  position:relative;
+  z-index:10;
+  margin-top:26px;
+}
+
+.eyebrow{
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:#d6b98d;margin-bottom:6px;
+}
+.heading{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:clamp(28px, 7.5vw, 42px);
+  font-weight:700;
+  line-height:1.1;
+  margin:0 0 10px;
+  color:#f7ebd2;
+  text-shadow:0 3px 12px rgba(0,0,0,.45);
+}
+.sub{
+  font-size:13.5px;line-height:1.55;
+  color:#d8c4a8;margin:0 auto 20px;max-width:340px;
+}
+
+/* Indicador de pasos vintage (puntos de sello) */
+.steps{
+  display:flex;justify-content:center;gap:10px;margin-bottom:16px;
+}
+.step-dot{
+  width:22px;height:4px;background:rgba(214,185,141,.25);
+  border-radius:1px;transition:all .4s ease;
+}
+.step-dot.active{background:#d6b98d;width:34px}
+.step-dot.done{background:#8b2626}
+
+.stage{
+  min-height:360px;
+  display:grid;
+  place-items:center;
+  position:relative;
+  perspective:1000px;
+}
+
+.hint{
+  font-size:11px;letter-spacing:.16em;text-transform:uppercase;
+  color:#e3c89e;margin-top:16px;min-height:18px;
+  animation:pulseHint 2.2s ease-in-out infinite;
+}
+@keyframes pulseHint{0%,100%{opacity:.6}50%{opacity:1}}
+
+/* Partículas */
+.particle{
+  position:fixed;pointer-events:none;z-index:40;
+  font-family:'Playfair Display',serif;
+  animation:floatUp var(--dur,1.2s) ease-out forwards;
+}
+@keyframes floatUp{
+  0%{transform:translate(0,0) scale(1) rotate(0deg);opacity:1}
+  100%{transform:translate(var(--tx),var(--ty)) scale(.3) rotate(var(--rot));opacity:0}
+}
+
+/* ==================== 1. CAJA DE MADERA / CARTÓN VINTAGE ==================== */
+.gift{
+  width:220px;height:180px;position:relative;cursor:pointer;
+  filter:drop-shadow(0 24px 22px rgba(0,0,0,.6));
+  transition:transform .25s ease;
+  animation:idleWiggle 3.8s ease-in-out infinite;
+}
+@keyframes idleWiggle{
+  0%,86%,100%{transform:rotate(0deg)}
+  89%{transform:rotate(-2.2deg)}
+  92%{transform:rotate(2.2deg)}
+  95%{transform:rotate(-1.2deg)}
+}
+.gift:hover{transform:translateY(-4px) scale(1.02);animation:none}
+.gift-base{
+  position:absolute;bottom:0;left:12px;width:196px;height:122px;
+  background:linear-gradient(105deg,#5e1d24,#822c35 45%,#4d171d);
+  border:2px solid #a8875a;
+  box-shadow:inset 0 0 25px rgba(0,0,0,.4);
+}
+.gift-base::before{
+  content:'FRÁGIL · CON CARIÑO';
+  position:absolute;bottom:14px;left:0;right:0;text-align:center;
+  font-size:8px;letter-spacing:.18em;color:rgba(244,235,214,.45);
+}
+.gift-lid{
+  position:absolute;top:40px;left:0;width:220px;height:40px;
+  background:linear-gradient(105deg,#73252d,#993842 45%,#591b22);
+  border:2px solid #bfa073;
+  z-index:3;transform-origin:10% 95%;
+  transition:transform .9s cubic-bezier(.22,1,.36,1), opacity .6s .3s;
+  box-shadow:0 6px 12px rgba(0,0,0,.35);
+}
+.ribbon-v{
+  position:absolute;left:94px;top:40px;width:32px;height:140px;
+  background:repeating-linear-gradient(45deg,#c9a972,#c9a972 4px,#d8be8f 4px,#d8be8f 8px);
+  z-index:2;border-left:1px solid #8a6c3c;border-right:1px solid #8a6c3c;
+}
+.ribbon-h{
+  position:absolute;left:12px;top:88px;width:196px;height:22px;
+  background:repeating-linear-gradient(45deg,#c9a972,#c9a972 4px,#d8be8f 4px,#d8be8f 8px);
+  z-index:2;border-top:1px solid #8a6c3c;border-bottom:1px solid #8a6c3c;
+}
+.bow{
+  position:absolute;top:12px;left:78px;width:64px;height:36px;z-index:4;
+  transition:transform .6s ease, opacity .4s;
+}
+.bow::before,.bow::after{
+  content:'';position:absolute;width:36px;height:24px;
+  border:7px solid #d4b680;border-radius:60% 25% 60% 25%;
+  transform:rotate(22deg);box-shadow:inset 0 0 4px rgba(0,0,0,.35);
+}
+.bow::after{left:24px;transform:scaleX(-1) rotate(22deg)}
+.gift.open{animation:none}
+.gift.open .gift-lid{transform:translate(-38px,-110px) rotate(-32deg);opacity:0}
+.gift.open .bow{transform:translate(-20px,-130px) rotate(-20deg);opacity:0}
+.gift.open .gift-base{animation:boxPop .55s ease forwards}
+@keyframes boxPop{50%{transform:scale(1.06)}100%{transform:scale(.9);opacity:0}}
+
+/* ==================== 2. PAQUETE DE PAPEL KRAFT ==================== */
+.parcel{
+  width:250px;height:175px;position:relative;cursor:pointer;
+  filter:drop-shadow(0 20px 22px rgba(0,0,0,.55));
+  transition:transform .3s ease;
+  animation:appear .65s cubic-bezier(.22,1,.36,1) both;
+}
+.parcel:hover{transform:rotate(-1deg) translateY(-4px)}
+.parcel-body{
+  position:absolute;inset:0;
+  background:linear-gradient(125deg,#d1b284,#b89666 60%,#9e7e53);
+  border:1px solid #e3cba4;
+  box-shadow:inset 0 0 30px rgba(60,40,20,.25);
+}
+/* Pliegue diagonal del papel */
+.parcel-body::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent 49.2%, rgba(70,48,25,.2) 50%, transparent 50.8%);
+}
+/* Cordel de yute */
+.twine-v,.twine-h{
+  position:absolute;background:#e0caa0;
+  box-shadow:0 1px 3px rgba(0,0,0,.35);
+  transition:transform .5s ease, opacity .4s;
+}
+.twine-v{left:50%;top:0;bottom:0;width:5px;transform:translateX(-50%)}
+.twine-h{top:50%;left:0;right:0;height:5px;transform:translateY(-50%)}
+.parcel-seal{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);
+  width:46px;height:46px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,var(--wax-light),var(--wax) 72%);
+  border:2px solid #591616;
+  display:grid;place-items:center;color:#f4d5b5;font-size:18px;
+  box-shadow:0 4px 10px rgba(0,0,0,.45), inset 0 2px 4px rgba(255,255,255,.25);
+  transition:transform .4s ease, opacity .3s;
+}
+.parcel-tag{
+  position:absolute;right:14px;top:16px;
+  background:var(--paper);color:var(--ink);
+  padding:8px 12px;font-family:'Caveat',cursive;font-size:20px;line-height:1;
+  transform:rotate(9deg);
+  box-shadow:0 4px 10px rgba(0,0,0,.3);
+  border-left:3px solid #8b2626;
+}
+.parcel-tag::before{
+  content:'';position:absolute;left:-7px;top:50%;transform:translateY(-50%);
+  width:7px;height:7px;border-radius:50%;background:#3b291e;
+}
+.parcel.done .twine-v{transform:translateX(-50%) scaleY(0);opacity:0}
+.parcel.done .twine-h{transform:translateY(-50%) scaleX(0);opacity:0}
+.parcel.done .parcel-seal{transform:translate(-50%,-50%) scale(1.6) rotate(25deg);opacity:0}
+.parcel.done{animation:unwrap .75s .25s ease forwards}
+@keyframes unwrap{to{transform:scale(.75) rotate(-10deg) translateY(30px);opacity:0}}
+
+/* ==================== 3. SOBRE DE CORREO AÉREO ==================== */
+.envelope{
+  width:min(320px, 86vw);height:205px;position:relative;cursor:pointer;
+  filter:drop-shadow(0 20px 24px rgba(0,0,0,.6));
+  perspective:900px;
+  animation:appear .65s cubic-bezier(.22,1,.36,1) both;
+}
+.env-back{
+  position:absolute;inset:0;
+  background:#dfd0b2;border:1px solid #c9b58e;
+  border-radius:2px;
+}
+/* Borde de correo aéreo vintage */
+.env-border{
+  position:absolute;inset:0;border-radius:2px;pointer-events:none;z-index:4;
+  border:6px solid transparent;
+  background:repeating-linear-gradient(
+    -45deg,
+    #8b2626 0 8px,
+    transparent 8px 14px,
+    #2c4a66 14px 22px,
+    transparent 22px 28px
+  ) border-box;
+  -webkit-mask:linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:.75;
+}
+.env-paper{
+  position:absolute;left:7%;top:10%;width:86%;height:80%;
+  background:var(--paper);color:var(--ink);
+  padding:22px 16px;text-align:center;
+  font-family:'Caveat',cursive;font-size:23px;line-height:1.25;
+  box-shadow:0 2px 10px rgba(0,0,0,.2);
+  border:1px solid #d6c3a1;
+  transition:transform .85s cubic-bezier(.22,1,.36,1);
+  z-index:1;
+}
+.env-front{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,#e8dcc2,#d6c3a1);
+  clip-path:polygon(0 0, 50% 56%, 100% 0, 100% 100%, 0 100%);
+  z-index:3;
+}
+.env-flap{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,#f0e5ce,#dfcca8);
+  clip-path:polygon(0 0, 100% 0, 50% 60%);
+  transform-origin:top;
+  transition:transform .7s cubic-bezier(.4,0,.2,1);
+  z-index:5;
+  filter:drop-shadow(0 3px 4px rgba(0,0,0,.18));
+}
+.env-stamp{
+  position:absolute;right:14px;bottom:14px;z-index:4;
+  width:46px;height:56px;background:#f4ebd6;border:2px dotted #9e8a6b;
+  display:grid;place-items:center;text-align:center;
+  font-size:8px;color:var(--stamp-blue);line-height:1.2;transform:rotate(3deg);
+  pointer-events:none;
+}
+.env-stamp span{font-size:18px;display:block;color:#8b2626}
+.postmark{
+  position:absolute;right:48px;bottom:22px;z-index:4;
+  width:52px;height:52px;border-radius:50%;
+  border:1.5px dashed rgba(47,34,27,.45);
+  display:grid;place-items:center;font-size:7px;color:rgba(47,34,27,.55);
+  transform:rotate(-18deg);pointer-events:none;text-align:center;line-height:1.1;
+}
+.seal{
+  position:absolute;z-index:6;
+  left:calc(50% - 23px);top:calc(54% - 23px);
+  width:46px;height:46px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,var(--wax-light),var(--wax) 72%);
+  border:2px solid #571515;
+  color:#f7dec4;display:grid;place-items:center;font-size:20px;
+  box-shadow:0 5px 12px rgba(0,0,0,.45), inset 0 2px 5px rgba(255,255,255,.25);
+  transition:transform .35s ease, opacity .3s ease;
+}
+.envelope:hover .seal{transform:scale(1.08)}
+.envelope.open .env-flap{transform:rotateX(180deg);z-index:0}
+.envelope.open .seal{transform:scale(1.4);opacity:0}
+.envelope.open .env-paper{transform:translateY(-92px) rotate(-1.5deg);z-index:6}
+
+/* ==================== 4. LA CARTA + LUZ UV ==================== */
+.letter-stage{
+  position:relative;
+  width:min(365px, 92vw);
+  z-index:15;
+}
+.letter{
+  width:100%;
+  background:
+    repeating-linear-gradient(0deg, transparent 0px, transparent 27px, rgba(139,107,74,.14) 28px),
+    linear-gradient(155deg,#f8f0de 0%,#efe2c4 65%,#e4d1ad 100%);
+  color:var(--ink);
+  padding:28px 24px 24px;
+  position:relative;
+  text-align:left;
+  border:1px solid #cbb68f;
+  box-shadow:
+    0 24px 55px rgba(0,0,0,.65),
+    inset 0 0 40px rgba(138,104,64,.14);
+  transform:rotate(-0.8deg);
+  animation:unfoldPaper .85s cubic-bezier(.22,1,.36,1) both;
+  overflow:hidden;
+}
+@keyframes unfoldPaper{
+  from{opacity:0;transform:translateY(28px) scale(.92) rotate(1.5deg)}
+  to{opacity:1;transform:translateY(0) scale(1) rotate(-0.8deg)}
+}
+/* Cinta adhesiva vintage arriba */
+.tape{
+  position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-2deg);
+  width:88px;height:24px;
+  background:rgba(229,213,179,.65);
+  border:1px solid rgba(160,140,105,.25);
+  box-shadow:0 2px 6px rgba(0,0,0,.15);
+  z-index:4;
+}
+.letter-header{
+  display:flex;justify-content:space-between;align-items:baseline;
+  border-bottom:1.5px double rgba(94,73,59,.35);
+  padding-bottom:8px;margin-bottom:16px;
+  font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);
+}
+.letter h2{
+  font-family:'Playfair Display',Georgia,serif;
+  font-size:24px;font-weight:700;font-style:italic;
+  color:#6e2424;margin:0 0 14px;line-height:1.15;
+}
+.letter p{
+  font-size:13.5px;line-height:28px; /* alineado a las rayas del papel */
+  margin:0 0 14px;color:var(--ink);
+}
+.signature{
+  font-family:'Caveat',cursive;
+  font-size:26px !important;
+  line-height:1.15 !important;
+  text-align:right;
+  color:#522020 !important;
+  margin:18px 0 8px !important;
+}
+
+/* Zona de tinta invisible UV */
+.secret-area{
+  margin-top:16px;
+  padding-top:14px;
+  border-top:1px dashed rgba(94,73,59,.4);
+  text-align:center;
+  position:relative;
+  z-index:3;
+}
+.secret-label{
+  font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:#7a604b;margin-bottom:8px;
+}
+.uv-wrap{
+  position:relative;
+  min-height:82px;
+  border:1px dashed rgba(110,80,55,.45);
+  background:rgba(222,205,172,.35);
+  display:grid;place-items:center;
+  padding:12px 14px;
+  cursor:crosshair;
+  touch-action:none;
+  border-radius:2px;
+}
+.uv-placeholder{
+  position:absolute;inset:0;display:grid;place-items:center;
+  font-size:11px;color:rgba(94,73,59,.45);font-style:italic;
+  pointer-events:none;transition:opacity .25s;
+}
+.uv-wrap.revealed .uv-placeholder{opacity:0}
+.secret-text{
+  font-family:'Caveat',cursive;
+  font-size:21px;line-height:1.22;
+  color:#6c21a8;
+  opacity:0;
+  text-shadow:0 0 10px rgba(192,132,252,.95), 0 0 22px rgba(168,85,247,.75);
+  transition:opacity .22s ease;
+  pointer-events:none;
+}
+.uv-wrap.revealed .secret-text{opacity:1}
+
+.torch{
+  margin-top:14px;
+  display:inline-flex;align-items:center;gap:8px;
+  background:#2d1f19;color:#f3e5cb;
+  border:1px solid #9c7e54;
+  padding:10px 18px;font-family:'Special Elite',monospace;
+  font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+  cursor:pointer;border-radius:2px;
+  box-shadow:0 4px 12px rgba(0,0,0,.3);
+  transition:all .2s ease;
+}
+.torch:hover{background:#3f2a22}
+.torch.active{
+  background:#4c1d95;border-color:#d8b4fe;color:#f5e8ff;
+  box-shadow:0 0 22px rgba(168,85,247,.65);
+}
+
+/* Capa de haz de luz UV sobre la carta */
+.uv-overlay{
+  position:absolute;inset:0;z-index:8;pointer-events:none;
+  opacity:0;transition:opacity .35s ease;
+  background:radial-gradient(
+    circle 92px at var(--light-x,50%) var(--light-y,82%),
+    rgba(192,132,252,.22) 0%,
+    rgba(168,85,247,.12) 45%,
+    rgba(18,8,28,.76) 78%,
+    rgba(10,4,18,.94) 100%
+  );
+}
+.letter.uv-active .uv-overlay{opacity:1}
+.letter.uv-active{
+  box-shadow:0 24px 55px rgba(0,0,0,.85), 0 0 34px rgba(168,85,247,.42);
+}
+
+.restart{
+  margin-top:18px;
+  background:transparent;border:0;
+  color:#d9c29f;font-family:'Special Elite',monospace;
+  font-size:11.5px;letter-spacing:.08em;text-decoration:underline;
+  cursor:pointer;opacity:.85;
+}
+.restart:hover{opacity:1}
+
+.footer{
+  font-size:10px;letter-spacing:.14em;color:#a89175;
+  margin-top:26px;text-transform:uppercase;
+}
+
+@keyframes appear{
+  from{opacity:0;transform:translateY(22px) scale(.95)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="room-dim"></div>
+
+<header class="topbar">
+  <div class="post-badge">Envío Especial · N.° 01</div>
+  <button class="sound-btn" id="soundToggle" type="button" aria-label="Alternar música">♪ Música: OFF</button>
+</header>
+
+<main class="wrap">
+  <div class="eyebrow" id="eyebrow">Encontrado en el escritorio</div>
+  <h1 class="heading" id="title">Un secreto para ti</h1>
+  <p class="sub" id="subtitle">Hay cosas que se disfrutan más cuando se descubren sin prisa.</p>
+
+  <div class="steps" aria-hidden="true">
+    <div class="step-dot active" id="dot0"></div>
+    <div class="step-dot" id="dot1"></div>
+    <div class="step-dot" id="dot2"></div>
+    <div class="step-dot" id="dot3"></div>
+  </div>
+
+  <section class="stage" id="stage"></section>
+
+  <div class="hint" id="hint">Toca la caja para abrirla</div>
+  <div class="footer">Hecho a mano · Con un poquito de imaginación ♡</div>
+</main>
+
+<script>
+const stage = document.getElementById('stage');
+const eyebrow = document.getElementById('eyebrow');
+const title = document.getElementById('title');
+const subtitle = document.getElementById('subtitle');
+const hint = document.getElementById('hint');
+const soundToggle = document.getElementById('soundToggle');
+
+let step = 0;
+let torchOn = false;
+let audioCtx = null;
+let musicTimer = null;
+let musicOn = false;
+
+function setHeader(e, t, s, h) {
+  eyebrow.textContent = e;
+  title.textContent = t;
+  subtitle.textContent = s;
+  hint.textContent = h;
+}
+
+function updateDots(current) {
+  for (let i = 0; i < 4; i++) {
+    const d = document.getElementById('dot' + i);
+    d.classList.toggle('active', i === current);
+    d.classList.toggle('done', i < current);
+  }
+}
+
+function activate(el, fn) {
+  el.addEventListener('click', fn);
+  el.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      fn();
+    }
+  });
+}
+
+/* Pequeña explosión de partículas vintage al abrir cada etapa */
+function burstParticles(el, chars = ['✦', '♡', '·', '✧']) {
+  const r = el.getBoundingClientRect();
+  const cx = r.left + r.width / 2;
+  const cy = r.top + r.height / 2;
+  for (let i = 0; i < 14; i++) {
+    const p = document.createElement('span');
+    p.className = 'particle';
+    p.textContent = chars[i % chars.length];
+    p.style.left = cx + 'px';
+    p.style.top = cy + 'px';
+    p.style.fontSize = (12 + Math.random() * 14) + 'px';
+    p.style.color = i % 2 === 0 ? '#e3c48d' : '#c95c5c';
+    const angle = (Math.PI * 2 * i) / 14 + Math.random() * 0.4;
+    const dist = 60 + Math.random() * 85;
+    p.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+    p.style.setProperty('--ty', (Math.sin(angle) * dist - 40) + 'px');
+    p.style.setProperty('--rot', (Math.random() * 160 - 80) + 'deg');
+    p.style.setProperty('--dur', (0.75 + Math.random() * 0.55) + 's');
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 1400);
+  }
+}
+
+/* Cajita de música suave con Web Audio */
+function startMusic() {
+  if (musicOn) return;
+  try {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const notes = [261.63, 329.63, 392, 329.63, 293.66, 349.23, 440, 349.23, 246.94, 329.63, 392, 329.63, 220, 293.66, 369.99, 293.66];
+    let i = 0;
+    const play = () => {
+      if (!audioCtx || !musicOn) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.value = notes[i % notes.length];
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.038, now + 0.035);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 1.45);
+      i++;
+    };
+    musicOn = true;
+    soundToggle.textContent = '♪ Música: ON';
+    play();
+    musicTimer = setInterval(play, 740);
+  } catch (e) {}
+}
+
+function stopMusic() {
+  musicOn = false;
+  soundToggle.textContent = '♪ Música: OFF';
+  if (musicTimer) {
+    clearInterval(musicTimer);
+    musicTimer = null;
+  }
+}
+
+soundToggle.addEventListener('click', () => {
+  if (musicOn) stopMusic();
+  else startMusic();
+});
+
+/* ETAPA 1: CAJA */
+function showGift() {
+  step = 0;
+  torchOn = false;
+  document.body.classList.remove('uv-mode');
+  updateDots(0);
+  setHeader(
+    'Encontrado en el escritorio',
+    'Un secreto para ti',
+    'Hay cosas que se disfrutan más cuando se descubren sin prisa.',
+    'Toca la caja para abrirla'
+  );
+  stage.innerHTML = `
+    <div id="gift" class="gift" role="button" tabindex="0" aria-label="Abrir la caja">
+      <div class="gift-base"></div>
+      <div class="ribbon-v"></div>
+      <div class="ribbon-h"></div>
+      <div class="gift-lid"></div>
+      <div class="bow"></div>
+    </div>`;
+  const g = document.getElementById('gift');
+  activate(g, () => {
+    if (g.classList.contains('open')) return;
+    startMusic();
+    g.classList.add('open');
+    burstParticles(g);
+    setHeader('Paso 1 de 4', 'Para ti...', 'Preparé algo pequeño, pero guardado con cariño.', '');
+    setTimeout(showParcel, 800);
+  });
+}
+
+/* ETAPA 2: PAQUETE KRAFT */
+function showParcel() {
+  step = 1;
+  updateDots(1);
+  setHeader(
+    'Atado con cordel',
+    'Un detalle envuelto',
+    'Parece que todavía hay algo más escondido dentro.',
+    'Toca el sello rojo para desatarlo'
+  );
+  stage.innerHTML = `
+    <div class="parcel" id="parcel" role="button" tabindex="0" aria-label="Desatar paquete">
+      <div class="parcel-body"></div>
+      <div class="twine-v"></div>
+      <div class="twine-h"></div>
+      <div class="parcel-seal">✦</div>
+      <div class="parcel-tag">para ti ♡</div>
+    </div>`;
+  const p = document.getElementById('parcel');
+  activate(p, () => {
+    if (p.classList.contains('done')) return;
+    p.classList.add('done');
+    burstParticles(p, ['✧', '·', '✦']);
+    hint.textContent = 'DESENVOLVIENDO...';
+    setTimeout(showEnvelope, 880);
+  });
+}
+
+/* ETAPA 3: SOBRE DE CORREO AÉREO */
+function showEnvelope() {
+  step = 2;
+  updateDots(2);
+  setHeader(
+    'Vía Aérea · Prioridad',
+    'Una carta...',
+    'Antes de leerla, tendrás que romper el sello de lacre.',
+    'Toca el lacre para abrir el sobre'
+  );
+  stage.innerHTML = `
+    <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir sobre">
+      <div class="env-back"></div>
+      <div class="env-paper">Para alguien que inspira<br>pensamientos bonitos...</div>
+      <div class="env-front"></div>
+      <div class="env-border"></div>
+      <div class="env-stamp"><span>♡</span>POST<br>1954</div>
+      <div class="postmark">CORREO<br>ESPECIAL<br>★</div>
+      <div class="env-flap"></div>
+      <div class="seal">♡</div>
+    </div>`;
+  const env = document.getElementById('envelope');
+  activate(env, () => {
+    if (env.classList.contains('open')) return;
+    env.classList.add('open');
+    burstParticles(env, ['♡', '✦']);
+    hint.textContent = 'SACANDO LA CARTA...';
+    setTimeout(showLetter, 1050);
+  });
+}
+
+/* ETAPA 4: CARTA + LUZ UV */
+function showLetter() {
+  step = 3;
+  updateDots(3);
+  setHeader(
+    'Lee despacio',
+    'Pequeñas escenas',
+    'Hay algo escrito con tinta invisible en la parte de abajo.',
+    'Enciende la luz UV y desliza sobre la nota'
+  );
+
+  stage.innerHTML = `
+    <div class="letter-stage">
+      <article class="letter" id="letter">
+        <div class="tape"></div>
+        <div class="letter-header">
+          <span>Nota manuscrita</span>
+          <span>♡</span>
+        </div>
+        <h2>Pequeñas escenas...</h2>
+        <p>A veces me descubro imaginando pequeñas cosas contigo.</p>
+        <p>No necesariamente grandes aventuras ni momentos extraordinarios. A veces simplemente pienso en cómo sería compartir un día cualquiera, preparar algo juntos, discutir por quién eligió la película, reírnos de cualquier tontería o salir sin saber exactamente a dónde vamos.</p>
+        <p>Imagino celebraciones, fotografías espontáneas, conversaciones interminables y esos días en los que no todo sale bien, pero tener compañía hace que sean un poquito mejores.</p>
+        <p>Quizás son solo escenarios que mi imaginación ha creado, pero hay algo que tienen en común: apareces tú.</p>
+        <p class="signature">Con cariño, alguien que te imagina en sus días. ♡</p>
+
+        <div class="secret-area">
+          <div class="secret-label">Posdata en tinta invisible</div>
+          <div class="uv-wrap" id="uv">
+            <span class="uv-placeholder">[ ilumina esta área para revelar ]</span>
+            <div class="secret-text">Y si algún día la vida nos permite vivir aunque sea una pequeña parte de todo eso, espero poder mirarte y decirte que alguna vez ya había imaginado este momento. ♡</div>
+          </div>
+          <button class="torch" id="torch" type="button">☼ Encender luz UV</button>
+        </div>
+        <div class="uv-overlay" aria-hidden="true"></div>
+      </article>
+      <button class="restart" id="restart" type="button">Volver a abrir el paquete</button>
+    </div>`;
+
+  const letter = document.getElementById('letter');
+  const uv = document.getElementById('uv');
+  const torch = document.getElementById('torch');
+  const restart = document.getElementById('restart');
+
+  function updateLight(e) {
+    const r = letter.getBoundingClientRect();
+    const x = Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
+    const y = Math.max(0, Math.min(100, ((e.clientY - r.top) / r.height) * 100));
+    letter.style.setProperty('--light-x', x + '%');
+    letter.style.setProperty('--light-y', y + '%');
+
+    if (torchOn) {
+      const sr = uv.getBoundingClientRect();
+      // Margen cómodo para que en celular sea fácil revelarlo
+      const pad = 24;
+      const over =
+        e.clientX >= sr.left - pad &&
+        e.clientX <= sr.right + pad &&
+        e.clientY >= sr.top - pad &&
+        e.clientY <= sr.bottom + pad;
+      uv.classList.toggle('revealed', over);
+    }
+  }
+
+  letter.addEventListener('pointermove', updateLight);
+  letter.addEventListener('pointerdown', updateLight);
+
+  torch.addEventListener('click', () => {
+    torchOn = !torchOn;
+    document.body.classList.toggle('uv-mode', torchOn);
+    letter.classList.toggle('uv-active', torchOn);
+    torch.classList.toggle('active', torchOn);
+    torch.textContent = torchOn ? '☾ Apagar luz UV' : '☼ Encender luz UV';
+    if (!torchOn) {
+      uv.classList.remove('revealed');
+    } else {
+      hint.textContent = 'Desliza el dedo sobre la posdata secreta';
+    }
+  });
+
+  restart.addEventListener('click', () => {
+    stopMusic();
+    showGift();
+  });
+}
+
+showGift();
+</script>
+</body>
+</html>
